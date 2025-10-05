@@ -1,0 +1,227 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carta Secreta by myeya</title>
+  <style>
+    body {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #fce4ec;
+  display: flex;
+  justify-content: center;
+    }
+
+    .screen {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    .active {
+      display: flex;
+    }
+
+    .password-screen {
+      flex-direction: column;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 60px);
+      gap: 10px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+
+    .key {
+      background-color: #f8bbd0;
+      border: none;
+      border-radius: 10px;
+      font-size: 20px;
+      padding: 15px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .key:hover {
+      background-color: #f48fb1;
+    }
+
+    .input-display {
+      font-size: 24px;
+      margin-top: 20px;
+      letter-spacing: 8px;
+    }
+
+   .notepad {
+  background-color: #fff0f6;
+  border: 3px solid #f8bbd0;
+  padding: 30px;
+  border-radius: 40px;
+  width: 200%;
+  max-width: 500px; /* ↓ más estrecho */
+  margin: 60px auto; /* ↑ más margen arriba y centrado */
+  text-align: center;
+  line-height: 1.7;
+  box-shadow: 0 0 15px rgba(248, 187, 208, 0.3);
+}
+
+
+    .notepad h3 {
+      margin-top: 0;
+      font-size: 20px;
+    }
+
+    .notepad h4 {
+      margin-top: 10px;
+      font-size: 18px;
+    }
+
+    .heart-image {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border: 4px solid #f48fb1;
+      border-radius: 20px;
+      clip-path: path('M 100 140 Q 40 90 40 50 A 30 30 0 0 1 100 40 A 30 30 0 0 1 160 50 Q 160 90 100 140 Z');
+      margin: 20px auto 0;
+      display: block;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+
+    .heart-image:hover {
+      transform: scale(1.05);
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal img {
+      max-width: 80%;
+      max-height: 80%;
+      border-radius: 20px;
+      border: 5px solid #f48fb1;
+      box-shadow: 0 0 20px rgba(255, 192, 203, 0.6);
+    }
+
+    .modal:active {
+      display: none;
+    }
+
+    @media (max-width: 500px) {
+      .heart-image {
+        width: 150px;
+        height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- PANTALLA DE CONTRASEÑA -->
+<div id="passwordScreen" class="screen password-screen active">
+  <h2>🔒 ¿Cuándo nos conocimos?</h2>
+  <div class="input-display" id="inputDisplay">••••••</div>
+  <div class="keypad">
+    <button class="key" onclick="enterDigit('1')">1</button>
+    <button class="key" onclick="enterDigit('2')">2</button>
+    <button class="key" onclick="enterDigit('3')">3</button>
+    <button class="key" onclick="enterDigit('4')">4</button>
+    <button class="key" onclick="enterDigit('5')">5</button>
+    <button class="key" onclick="enterDigit('6')">6</button>
+    <button class="key" onclick="enterDigit('7')">7</button>
+    <button class="key" onclick="enterDigit('8')">8</button>
+    <button class="key" onclick="enterDigit('9')">9</button>
+    <div></div>
+    <button class="key" onclick="enterDigit('0')">0</button>
+    <div></div>
+  </div>
+</div>
+
+<!-- PANTALLA DE LA CARTA -->
+<div id="notepadScreen" class="screen">
+  <div class="notepad">
+    <h3>📅 11 Octubre 2024</h3>
+    <h4>💌 Mi Querida Darlin </h4>
+    <p>
+      Ese día empezó todo.<br>
+      Quizá no lo sabías, pero desde ese momento marcaste mi vida.<br>
+      Desde ahí comenzó a escribirse la historia que aún hoy me late en el pecho.
+    </p>
+    <p>
+      <i>Cada vez que dudes de mí, cada vez que pienses que no te amo, recuerda esta fecha: 11/10/24. Porque ahí nació algo que ni el tiempo, ni los enojos, ni las tormentas han podido borrar. Ese día fue el inicio de “nosotros”.</i>
+    </p>
+    <p>
+      Puede que yo no siempre sepa expresarme como quisieras, puede que a veces falle en demostrarte todo lo que siento, pero si algo es real es que mi amor por ti sigue firme. Ese día no fue una casualidad, fue el comienzo de lo más importante que me ha pasado en la vida: conocerte.
+    </p>
+    <p>
+      Y quiero que cuando leas esto lo recuerdes… yo elegí amarte ese 11 de octubre, y desde entonces no he dejado de hacerlo.<br>
+      <strong>Te amo profundamente cachetes ¡hermoshaaaaaa!. ♡</strong>
+    </p>
+    <img src="n1.jpg" alt="Nuestra foto" class="heart-image" onclick="openModal(this.src)">
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="imageModal" onclick="closeModal()">
+  <img id="modalImage" src="" alt="Imagen en grande">
+</div>
+
+<!-- SCRIPT -->
+<script>
+  const correctPassword = '111024';
+  let input = '';
+
+  function enterDigit(digit) {
+    if (input.length < 6) {
+      input += digit;
+    }
+
+    const display = document.getElementById('inputDisplay');
+    display.textContent = input.padEnd(6, '•');
+
+    if (input.length === 6) {
+      if (input === correctPassword) {
+        document.getElementById('passwordScreen').classList.remove('active');
+        document.getElementById('notepadScreen').classList.add('active');
+      } else {
+        alert('Te equivocaste de fecha cachetes, intentalo de nuevo');
+        input = '';
+        display.textContent = '••••••';
+      }
+    }
+  }
+
+  function openModal(src) {
+    const modal = document.getElementById('imageModal');
+    const modalImage = document.getElementById('modalImage');
+    modalImage.src = src;
+    modal.style.display = 'flex';
+  }
+
+  function closeModal() {
+    const modal = document.getElementById('imageModal');
+    modal.style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
